@@ -64,19 +64,19 @@ public class SettingsMenuManager : MonoBehaviour
     public void SetMasterVolume(float volume)
     {
         Debug.Log("Master: " + volume);
-        AudioManager.Instance.SetVolume("MasterVolume", volume);
+        AudioManager.instance.SetVolume("MasterVolume", volume);
     }
 
     public void SetSoundVolume(float volume)
     {
         Debug.Log("Sound: " + volume);
-        AudioManager.Instance.SetVolume("Sound", volume);
+        AudioManager.instance.SetVolume("SoundVolume", volume);
     }
 
     public void SetMusicVolume(float volume)
     {
         Debug.Log("Music: " + volume);
-        AudioManager.Instance.SetVolume("Music", volume);
+        AudioManager.instance.SetVolume("MusicVolume", volume);
     }
 
     public void MuteAll(bool isChecked)

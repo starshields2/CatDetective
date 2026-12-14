@@ -5,24 +5,35 @@ using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
 {
-    public static AudioManager Instance { get; private set; }
+    public static AudioManager instance { get; private set; }
 
-    [SerializeField] private AudioSource musicSource;
-    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private GameObject musicSource;
+    [SerializeField] private GameObject sfxSource;
+
+    private AudioSource music;
+    private AudioSource sfx;
+    
     public AudioMixer audioMixer;
 
     void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (instance != null && instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
+        instance = this;
+
+        GameObject musicObject = Instantiate(musicSource, transform);
+        GameObject sfxObject = Instantiate(sfxSource, transform);
+
+        music = musicObject.GetComponent<AudioSource>();
+        sfx = sfxObject.GetComponent<AudioSource>();
+        
         DontDestroyOnLoad(gameObject);
-        DontDestroyOnLoad(musicSource);
-        DontDestroyOnLoad(sfxSource);
+        DontDestroyOnLoad(musicObject);
+        DontDestroyOnLoad(sfxObject);
     }
     
 
@@ -32,32 +43,32 @@ public class AudioManager : MonoBehaviour
         audioMixer.SetFloat(mixerName, volume);
     }
 
-    public void PlaySFX(AudioClip clip)
+    public void PlaySfx(AudioClip clip)
     {
         if (!clip) return;
-        sfxSource.PlayOneShot(clip);
+        sfx.PlayOneShot(clip);
     }
 
     public void PlayMusic(AudioClip clip)
     {
-        if (musicSource.clip == clip) return;
-        musicSource.clip = clip;
-        musicSource.Play();
+        if (music.clip == clip) return;
+        music.clip = clip;
+        music.Play();
     }
 
     public IEnumerator Crossfade(AudioClip next, float time)
     {
-        float start = musicSource.volume;
+        float start = music.volume;
         for (float t = 0; t < time; t += Time.deltaTime)
         {
-            musicSource.volume = Mathf.Lerp(start, 0f, t / time);
+            music.volume = Mathf.Lerp(start, 0f, t / time);
             yield return null;
         }
-        musicSource.clip = next;
-        musicSource.Play();
+        music.clip = next;
+        music.Play();
         for (float t = 0; t < time; t += Time.deltaTime)
         {
-            musicSource.volume = Mathf.Lerp(0f, start, t / time);
+            music.volume = Mathf.Lerp(0f, start, t / time);
             yield return null;
         }
     }

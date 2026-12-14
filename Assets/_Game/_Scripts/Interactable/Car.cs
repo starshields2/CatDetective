@@ -32,8 +32,9 @@ public class Car : BaseInteractable, Interactable.IActionInteractable
     public CarState currentState = CarState.CatInside;
     public bool windowOpen;
 
-    void Start()
+    protected override void Start()
     {
+        base.Start();
         playerRenderer.enabled = false;
         playerController.currentlyInsideCar = true;
     }
@@ -48,7 +49,7 @@ public class Car : BaseInteractable, Interactable.IActionInteractable
     IEnumerator ShakeCar()
     {
         if(am)
-            am.PlaySFX(shakeSound);
+            am.PlaySfx(shakeSound);
 
         float timer = 0f;
 

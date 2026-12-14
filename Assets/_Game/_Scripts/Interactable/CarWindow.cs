@@ -31,7 +31,7 @@ public class CarWindow : BaseInteractable, Interactable.IActionInteractable
 
         // Play unlock sound
         if(am)
-            am.PlaySFX(windowDown);
+            am.PlaySfx(windowDown);
 
         yield return new WaitForSeconds(0.7f);
 

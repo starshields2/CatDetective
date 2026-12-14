@@ -8,9 +8,9 @@ public class RitualAltar : BaseInteractable, Interactable.IActionInteractable
     public GameObject demoEndMenu;
     public float catMoveDuration = 0.8f;
     // Start is called before the first frame update
-    void Start()
+    protected override void Start()
     {
-        
+        base.Start();
     }
 
     // Update is called once per frame
