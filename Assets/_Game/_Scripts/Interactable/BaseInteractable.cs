@@ -14,7 +14,11 @@ public abstract class BaseInteractable : MonoBehaviour
         player = GameObject.Find("Player");
         playerController = player.GetComponent<PlayerController>();
         playerRenderer = player.GetComponent<SpriteRenderer>();
-        am = FindObjectOfType<AudioManager>();
+    }
+
+    protected virtual void Start()
+    {
+        am = AudioManager.instance;
     }
 
     protected void IsInteracting()

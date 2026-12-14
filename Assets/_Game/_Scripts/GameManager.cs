@@ -3,22 +3,26 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] private AudioManager musicSource;
     [SerializeField] private AudioClip defaultTrack;
     [SerializeField] private AudioClip basementTrack;
+    [SerializeField] private GameObject pauseMenu;
     
     void Start()
     {
-        if(musicSource != null)
+        AudioManager.instance.PlayMusic(defaultTrack);
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape) && pauseMenu)
         {
-            musicSource.PlayMusic(defaultTrack);
+            pauseMenu.SetActive(!pauseMenu.activeSelf);
         }
-       
     }
     
     public void SwapMusic()
     {
-        musicSource.PlayMusic(basementTrack);
+        AudioManager.instance.PlayMusic(basementTrack);
     }
 
     public void StartCaseOne()
