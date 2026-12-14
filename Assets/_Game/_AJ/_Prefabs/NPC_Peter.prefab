@@ -102,9 +102,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _dialogue: {fileID: 0}
   _overheadDialogue: {fileID: 0}
+  generalGameManager: {fileID: 0}
   _inventorySystem: {fileID: 0}
   ItemPickedUp: {fileID: 0}
   _playerController: {fileID: 0}
+  storyIndex: 0
+  catMoveDuration: 0.35
+  stopsPlayer: 0
+  moveToLocation: {fileID: 0}
 --- !u!114 &8374845917811405175
 MonoBehaviour:
   m_ObjectHideFlags: 0

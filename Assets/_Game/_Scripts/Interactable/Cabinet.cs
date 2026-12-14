@@ -7,18 +7,21 @@ public class Cabinet : BaseInteractable, Interactable.IActionInteractable
     public Cabinet otherCabinet;
     public Cabinet thisCabinet;
 
+    public Spriteswapper _spriteswapper;
     [SerializeField] private Sprite closedSprite;
     [SerializeField] private Sprite openSprite;
-    private SpriteRenderer sr;
+    public SpriteRenderer sr;
 
     [SerializeField] private Transform catInsidePoint;
     [SerializeField] private Transform catOutsidePoint;
+    [SerializeField] private Transform catExitPoint;
 
     [Header("Movement")]
     [SerializeField] private float catMoveDuration = 0.35f;
 
-    [SerializeField] private bool isOpen;
+    [SerializeField] public bool isOpen;
     [SerializeField] private bool insideCabinet;
+
 
     public TextAsset _associatedDialogue;
     public OverheadDialogueTemplate _dialogue;
@@ -29,7 +32,7 @@ public class Cabinet : BaseInteractable, Interactable.IActionInteractable
     {
         base.Awake();
         
-        sr = GetComponent<SpriteRenderer>();
+        //sr = GetComponent<SpriteRenderer>();
      
         sr.sprite = closedSprite;
         isOpen = false;
@@ -66,6 +69,7 @@ public class Cabinet : BaseInteractable, Interactable.IActionInteractable
 
     private IEnumerator CloseCabinet()
     {
+
         sr.sprite = openSprite;
         Debug.Log("Cat go out.");
         yield return new WaitForSeconds(0.5f);
@@ -79,9 +83,6 @@ public class Cabinet : BaseInteractable, Interactable.IActionInteractable
         BoxCollider2D _wardBC = _ward.GetComponent<BoxCollider2D>();
         _wardBC.enabled = true;
         yield return null;
-
- 
-
         isOpen = false;
         //insideCabinet = false;
     }
