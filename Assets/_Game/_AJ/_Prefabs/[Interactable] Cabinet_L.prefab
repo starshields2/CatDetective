@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &123209021154467697
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3406806121640281424}
+  m_Layer: 0
+  m_Name: CabinetL_outside_p
+  m_TagString: Untagged
+  m_Icon: {fileID: 4422084297763085224, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3406806121640281424
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123209021154467697}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.1600025, y: -0.43102002, z: 0}
+  m_LocalScale: {x: 0.6666667, y: 0.6666667, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1524827423293287727}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1524827422712133153
 GameObject:
   m_ObjectHideFlags: 0
@@ -15,7 +46,7 @@ GameObject:
   - component: {fileID: 1524827422712133154}
   - component: {fileID: 1524827422712133155}
   m_Layer: 0
-  m_Name: CabinetDoor
+  m_Name: CabinetDoor_L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -152,12 +183,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   otherCabinet: {fileID: 0}
   thisCabinet: {fileID: 1524827422712133154}
-  _spriteswapper: {fileID: 0}
+  _spriteswapper: {fileID: 1524827423293287717}
   closedSprite: {fileID: 21300000, guid: 4cf867df95b0a114b99b695724e0a129, type: 3}
   openSprite: {fileID: 21300000, guid: b09dd987609952f4d9943e44d3b4d3d2, type: 3}
   sr: {fileID: 1524827423293287714}
-  catInsidePoint: {fileID: 0}
-  catOutsidePoint: {fileID: 0}
+  catInsidePoint: {fileID: 6427332507536646895}
+  catOutsidePoint: {fileID: 3406806121640281424}
   catExitPoint: {fileID: 0}
   catMoveDuration: 0.35
   isOpen: 0
@@ -467,7 +498,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1524827423293287724}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -14.20001, y: 2, z: 0}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
@@ -475,6 +506,8 @@ Transform:
   - {fileID: 1524827422712133152}
   - {fileID: 1524827423279109406}
   - {fileID: 1524827422720990616}
+  - {fileID: 3406806121640281424}
+  - {fileID: 6427332507536646895}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -544,3 +577,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprite_a: {fileID: 0}
   sprite_b: {fileID: 0}
+--- !u!1 &3938571450098777838
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6427332507536646895}
+  m_Layer: 0
+  m_Name: CabinetL_inside_p
+  m_TagString: Untagged
+  m_Icon: {fileID: 4422084297763085224, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6427332507536646895
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3938571450098777838}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.70665616, y: -0.43102002, z: 0}
+  m_LocalScale: {x: 0.6666667, y: 0.6666667, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1524827423293287727}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

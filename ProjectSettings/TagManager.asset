@@ -52,3 +52,9 @@ TagManager:
   - name: Hover
     uniqueID: 71753871
     locked: 0
+  - name: Player
+    uniqueID: 2927424977
+    locked: 0
+  - name: ExrtremeForeground
+    uniqueID: 3244714981
+    locked: 0
